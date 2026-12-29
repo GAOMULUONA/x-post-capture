@@ -1,0 +1,24 @@
+# Local test dependencies and browsers
+test/node_modules/
+test/browsers/
+test/ext-test/
+test/profile-*/
+test/out-*/
+test/shots/
+test/install-log.txt
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python bytecode from tools/
+__pycache__/
+*.pyc
+
+# Local helper runtime data and dependencies
+helper/node_modules/
+helper/profile/
+helper/config.json
+helper/helper.log
+helper/logs/

@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "X 帖子收藏助手",
+  "short_name": "X 收藏",
+  "version": "1.0.0",
+  "description": "在 X 帖子操作栏一键截图整帖、下载原图/视频/GIF，支持自选保存根目录、可选 ZIP 输出、HLS 合并、可选转码 .gif 并保存文案。",
+  "minimum_chrome_version": "116",
+  "permissions": ["downloads", "storage", "debugger"],
+  "host_permissions": ["https://pbs.twimg.com/*", "http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "X 帖子收藏助手",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

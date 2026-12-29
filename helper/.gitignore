@@ -1,0 +1,6 @@
+# Local-only Helper files (never commit these)
+node_modules/
+config.json
+profile/
+helper.log
+*.log

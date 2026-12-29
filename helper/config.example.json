@@ -1,0 +1,23 @@
+{
+  "host": "127.0.0.1",
+  "port": 18777,
+  "token": "",
+  "downloadRoot": "D:\\",
+  "profileDir": "profile",
+  "browser": "msedge",
+  "headless": true,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "dohServer": "https://cloudflare-dns.com/dns-query",
+  "viewport": {
+    "width": 1400,
+    "height": 1000
+  },
+  "deviceScaleFactor": 2,
+  "maxDimension": 16000,
+  "settleMs": 600,
+  "browserIdleMinutes": 5,
+  "pageTimeoutMs": 60000,
+  "translationWaitMs": 6000,
+  "logFile": "helper.log",
+  "ffmpegPath": ""
+}

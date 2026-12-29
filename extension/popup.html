@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X 帖子收藏助手</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <img class="logo" src="icons/icon128.png" width="42" height="42" alt="">
+    <div class="heading">
+      <h1>X 帖子收藏助手</h1>
+      <p>截图 · 原图 · 文案，一键归档</p>
+    </div>
+    <span class="version" id="version">v1.0.0</span>
+  </header>
+
+  <section class="steps" aria-label="功能说明">
+    <div class="step">
+      <span class="step-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 8.3h2.9L8 5.7h8l1.5 2.6h2.9a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3.6a1 1 0 0 1-1-1V9.3a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.7" r="3.6"/></svg>
+      </span>
+      <b>截图</b>
+    </div>
+    <div class="step">
+      <span class="step-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.7" width="18" height="16.6" rx="2.2"/><circle cx="8.3" cy="8.9" r="1.5"/><path d="m4.2 17.2 4.6-4.6 3.2 3.2 2.7-2.7 5.1 5.1"/></svg>
+      </span>
+      <b>存图</b>
+    </div>
+    <div class="step">
+      <span class="step-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.2h16v4.1H4z"/><path d="M5.5 8.3h13V19a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V8.3Z"/><path d="M9.4 13.3h5.2"/></svg>
+      </span>
+      <b>一键收藏</b>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="settings-title">
+    <h2 id="settings-title">保存设置</h2>
+
+    <label class="field" for="folder">
+      <span class="field-label">保存目录</span>
+      <input id="folder" type="text" value="X-Post-Captures" maxlength="120" spellcheck="false" autocomplete="off" placeholder="X-Post-Captures">
+    </label>
+
+    <div class="field">
+      <label class="field-label" for="outputMode">输出方式</label>
+      <span class="select-wrap output-select">
+        <select id="outputMode" aria-label="输出方式">
+          <option value="files">原文件</option>
+          <option value="files+zip">原文件 + ZIP</option>
+          <option value="zip-only">仅 ZIP（删除原文件）</option>
+        </select>
+      </span>
+      <span id="outputHint" class="field-hint output-hint"></span>
+    </div>
+
+    <div class="row">
+      <div class="row-text">
+        <b>截图清晰度</b>
+      </div>
+      <span class="select-wrap">
+        <select id="scale" aria-label="截图清晰度">
+          <option value="2">2x 高清</option>
+          <option value="1">1x 原尺寸</option>
+        </select>
+      </span>
+    </div>
+
+    <div class="row">
+      <div class="row-text">
+        <b>下载原图</b>
+      </div>
+      <input id="original" type="checkbox" class="switch" role="switch" aria-label="下载原图">
+    </div>
+
+    <div class="row">
+      <div class="row-text">
+        <b>保存视频/GIF</b>
+      </div>
+      <input id="saveMedia" type="checkbox" class="switch" role="switch" aria-label="保存视频/GIF">
+    </div>
+
+    <div class="row">
+      <div class="row-text">
+        <b>HLS 合并（仅无 MP4 时）</b>
+      </div>
+      <input id="hlsMerge" type="checkbox" class="switch" role="switch" aria-label="HLS 合并（仅无 MP4 时）">
+    </div>
+
+    <div class="row">
+      <div class="row-text">
+        <b>GIF 帖另存为 .gif（转码）</b>
+      </div>
+      <input id="gifConvert" type="checkbox" class="switch" role="switch" aria-label="GIF 帖另存为 .gif">
+    </div>
+
+    <div class="row">
+      <div class="row-text">
+        <b>保存文案与信息</b>
+      </div>
+      <input id="meta" type="checkbox" class="switch" role="switch" aria-label="保存文案与信息">
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="helper-title">
+    <h2 id="helper-title">本地 Helper · 无感截图 · 直写文件夹</h2>
+
+    <div class="row">
+      <div class="row-text">
+        <b>使用本地 Helper</b>
+      </div>
+      <input id="helperEnabled" type="checkbox" class="switch" role="switch" aria-label="使用本地 Helper">
+    </div>
+
+    <label class="field" for="helperUrl">
+      <span class="field-label">Helper 地址</span>
+      <input id="helperUrl" type="text" value="http://127.0.0.1:18777" maxlength="120" spellcheck="false" autocomplete="off" placeholder="http://127.0.0.1:18777">
+    </label>
+
+    <label class="field" for="helperToken">
+      <span class="field-label">访问令牌</span>
+      <input id="helperToken" type="text" value="" maxlength="200" spellcheck="false" autocomplete="off" placeholder="可留空">
+    </label>
+
+    <div class="field root-field">
+      <span class="field-label">保存根目录（Helper）</span>
+      <div class="root-row">
+        <span id="helperRoot" class="root-path">未连接 Helper</span>
+        <button id="chooseFolder" type="button" class="helper-test" disabled>选择文件夹…</button>
+      </div>
+      <div id="rootMessage" class="root-message" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="helper-actions">
+      <button id="helperTest" type="button" class="helper-test">测试连接</button>
+      <span id="helperStatus" class="helper-status" role="status" aria-live="polite">未检测</span>
+    </div>
+
+    <div class="helper-repo">
+      <a id="helperRepo" class="helper-repo-link" href="https://github.com/GAOMULUONA/x-post-capture" target="_blank" rel="noopener noreferrer">Helper（可选）安装说明（GitHub）↗</a>
+    </div>
+  </section>
+
+  <div class="footer">
+    <button id="openX" type="button" class="primary">
+      打开 X 试试
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <span id="status" class="status" role="status" aria-live="polite">设置自动保存</span>
+  </div>
+</body>
+</html>
